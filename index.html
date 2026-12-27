@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portafolio</title>
+<meta name="description" content="Proyectos de software, inteligencia artificial y automatización de Eduardo Bermúdez.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portafolio">
+<meta property="og:description" content="Proyectos de software, inteligencia artificial y automatización de Eduardo Bermúdez.">
+<meta property="og:url" content="https://eduardobermudezb.github.io/portfolio/">
+<meta property="og:image" content="https://eduardobermudezb.github.io/portfolio/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -113,6 +122,8 @@ background: radial-gradient(rgba(142,201,245,.16) 1px, transparent 1.3px) 0 0 / 
 .card-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
 .pill { position: absolute; right: 14px; top: 12px; flex: none; background: rgba(10,11,13,.6); font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; border: 1px solid #2E3A33; color: var(--ok); }
 .pill.now { border-color: rgba(142,201,245,.6); color: var(--copper); }
+.pill.doc { border-color: #3A3F48; color: var(--muted); }
+.links { display: flex; flex-direction: column; align-items: flex-start; }
 .short { margin: 0; color: var(--muted); font-size: .94rem; }
 .detail { margin: 0; color: var(--ink); font-size: .92rem; border-left: 2px solid var(--copper); padding-left: 10px; }
 .card-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
@@ -217,7 +228,7 @@ main.frame { z-index: 1; background: rgba(17, 19, 23, .5); }
 <h2 id="contact-title"></h2>
 <div class="contact">
 <div class="box"><h3 id="edu-t"></h3><p id="edu-d"></p></div>
-<div class="box"><h3 id="reach-t"></h3><p id="reach-d"></p><a class="mail" href="mailto:eduardobermudezb.leon@gmail.com">eduardobermudezb.leon@gmail.com</a></div>
+<div class="box"><h3 id="reach-t"></h3><p id="reach-d"></p><div class="links"><a class="mail" href="mailto:eduardobermudezb.leon@gmail.com">eduardobermudezb.leon@gmail.com</a><a class="mail" href="https://www.linkedin.com/in/eduardo-berm%C3%BAdez-76910b312/" target="_blank" rel="noopener">LinkedIn: Eduardo Bermúdez</a></div></div>
 </div>
 </section>
 </div>
@@ -256,11 +267,36 @@ infra: '<rect x="24" y="14" width="52" height="72" rx="3" stroke-width="2.2"/><p
 sis: '<ellipse cx="50" cy="24" rx="28" ry="9" stroke-width="2.2"/><path d="M22 24v52c0 5 12.5 9 28 9s28-4 28-9V24M22 42c0 5 12.5 9 28 9s28-4 28-9M22 60c0 5 12.5 9 28 9s28-4 28-9" stroke-width="2"/>',
 soft: '<path d="M36 28L16 50l20 22M64 28l20 22-20 22M56 22L44 78" stroke-width="2.6"/>',
 ia: '<circle cx="20" cy="30" r="5"/><circle cx="20" cy="70" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="50" cy="50" r="5"/><circle cx="50" cy="80" r="5"/><circle cx="80" cy="50" r="6"/><path d="M25 30l20-10M25 30l20 20M25 30l20 30M25 70l20-50M25 70l20-20M25 70l20 10M55 20l20 28M55 50h19M55 80l20-28" stroke-width="1.4"/>',
-isa: '<path d="M12 86h76M18 86V50l18 10V50l18 10V50l18 10V30h10v56" stroke-width="2.2"/><path d="M76 22c4-4 10-4 14 0" stroke-width="1.8"/><path d="M28 74h8M46 74h8M64 74h8" stroke-width="2"/>',
 innov: '<path d="M50 16a24 24 0 0 0-14 43c3 3 4 6 4 10h20c0-4 1-7 4-10a24 24 0 0 0-14-43z" stroke-width="2.2"/><path d="M41 78h18M44 86h12M50 30v18M42 40l8 8 8-8" stroke-width="2"/>'
 };
-var FEAT = ['Clasificación de piezas por color con PLC Siemens y Factory I/O', 'Robot de navegación para gestión de almacenes',
-'Estacionamiento inteligente con visión artificial', 'Modelado y control de un brazo robótico de 3 grados de libertad'];
+var FEAT = ['Estacionamiento inteligente con visión artificial', 'Argos, monitoreo y auditoría de procesos en Rust',
+'Clasificación de piezas por color con PLC Siemens y Factory I/O', 'Robot de navegación para gestión de almacenes'];
+/* Trabajos que son propuesta o informe, no algo construido */
+var KIND = {
+'Célula robotizada para ensamblaje de componentes electrónicos': 'prop',
+'Red, centro de cómputo y ciberseguridad para una sede universitaria (caso de estudio)': 'prop',
+'Cableado estructurado para 1000 usuarios por departamento a 10 Gbps': 'prop',
+'Gestión centralizada de switches con SNMP': 'prop',
+'Filtración de agua con nanopartículas de carbón activado': 'prop',
+'Marlim, tamizador de arena para limpiar playas': 'prop',
+'Brief y wireframe del sitio de la Selección de Fútbol Sala de Nicaragua': 'prop',
+'Informe técnico sobre MongoDB': 'inf',
+'RIPv2 y subredes no contiguas': 'inf',
+'Elección de RTOS para un monitor de aire con ESP32': 'inf',
+'Requisitos de un sistema de ventas': 'inf'
+};
+var TAG = {
+'Flowcharts': ['Diagramas de flujo', 'Flowcharts'], 'Root locus': ['Lugar de las raíces', 'Root locus'],
+'Lead / Lag': ['Adelanto y atraso', 'Lead / Lag'], 'Structs': ['Estructuras', 'Structs'], 'Open source': ['Código abierto', 'Open source'],
+'TT / TI / TAH': ['TT / TI / TAH', 'TT / TI / TAH'], 'malloc / free': ['malloc / free', 'malloc / free'],
+'Logística': ['Logística', 'Logistics'], 'Ingeniería frugal': ['Ingeniería frugal', 'Frugal engineering'],
+'Sostenibilidad': ['Sostenibilidad', 'Sustainability'], 'Nanotecnología': ['Nanotecnología', 'Nanotechnology'],
+'Motores trifásicos': ['Motores trifásicos', 'Three-phase motors'], 'Sistemas dinámicos': ['Sistemas dinámicos', 'Dynamical systems']
+};
+function tagText(x) {
+var i = lang === 'es' ? 0 : 1; if (TAG[x]) return TAG[x][i];
+var s = x.split(' / '); return s.length === 2 ? s[i] : x;
+}
 var SHORT = {
 'Modelado y control de un brazo robótico de 3 grados de libertad': ['Modelo cinemático y dinámico con Denavit-Hartenberg y jacobianos.', 'Kinematic and dynamic model with Denavit-Hartenberg and Jacobians.'],
 'Célula robotizada para ensamblaje de componentes electrónicos': ['Lógica de control con visión, PLC, robot SCARA y SCADA.', 'Control logic with vision, PLC, a SCARA robot and SCADA.'],
@@ -689,28 +725,26 @@ awardT: '3.er lugar, categoría Impacto Social',
 awardD: 'Rally Latinoamericano de Innovación 2025, sede ULSA Nicaragua, con el equipo Sentinels. Se realizó en 9 países el 10 y 11 de octubre de 2025.',
 doT: 'Lo que hago',
 does: [
-['Construyo software', 'Herramientas, APIs y aplicaciones que resuelven un problema concreto, desde la idea hasta que la gente las usa a diario.', ['Python', 'Rust', 'JavaScript', 'C', 'Flask', 'Apps Script', 'SQL']],
+['Construyo software', 'Herramientas, APIs y aplicaciones que resuelven un problema concreto, desde la idea hasta una versión que funciona.', ['Python', 'Rust', 'JavaScript', 'C', 'Flask', 'Apps Script', 'SQL']],
 ['Automatizo procesos', 'Desde líneas de producción con PLC hasta formularios y flujos de aprobación que eliminan trabajo manual.', ['TIA Portal', 'S7-1200', 'Factory I/O', 'Google Sheets', 'ODK']],
 ['Conecto el mundo físico con los datos', 'Sensores, microcontroladores y visión por computadora que convierten lo que pasa en datos útiles.', ['ESP32', 'Arduino', 'MQTT', 'Node-RED', 'Grafana', 'OpenCV', 'YOLOv8', 'scikit-learn']],
 ['Diseño redes y sistemas', 'Redes, servidores y seguridad para que todo lo demás funcione y esté protegido.', ['Cisco IOS', 'OSPF / BGP', 'Linux', 'DNS', 'RAID', '802.1X', 'Nmap']]
 ],
-nowItems: [['Ahora', 'Pasante en Mejora Continua, Ingenio San Antonio', 'Área de Tecnologías Emergentes e IA.'],
-['Reconocimiento', '3.er lugar, categoría Impacto Social', 'Rally Latinoamericano de Innovación 2025, sede ULSA Nicaragua, equipo Sentinels.']],
+nowItems: [['Reconocimiento', '3.er lugar, categoría Impacto Social', 'Rally Latinoamericano de Innovación 2025, sede ULSA Nicaragua, equipo Sentinels.']],
 projLead: 'Una muestra de mis trabajos de la universidad. No es todo lo que he hecho: también desarrollo proyectos por mi cuenta.',
 expT: 'Experiencia',
-exp: [['2026 – hoy', 'Pasante en Mejora Continua, Ingenio San Antonio', 'Área de Tecnologías Emergentes e IA.']],
+exp: [],
 eventsT: 'Ferias y eventos',
 events: [['ago 2026', 'ROBOTECH, EXPOINNOVA ULSA 2026', 'Participación con el robot de navegación para almacenes.'],
 ['abr 2026', 'Feria ExpoDigital II', 'Participación con el sistema IoT de calidad del aire y ventilación.'],
 ['oct 2025', 'Rally Latinoamericano de Innovación', '3.er lugar en Impacto Social, sede ULSA Nicaragua.'],
-['ago 2025', 'Visita de campo al Ingenio San Antonio', 'Telemetría de riego, estaciones meteorológicas IoT, sensores NIR y geomática en la agroindustria.'],
 ['ago 2025', 'Visita técnica a la planta Margarita II', 'Instrumentación y control de una central termoeléctrica en Corinto, Chinandega.'],
 ['feb 2023', 'Seminario de Seguridad Informática', 'ULSA, para la carrera de Ingeniería en Cibernética Electrónica.']],
 projEyebrow: 'Lo que he construido', projTitle: 'Proyectos', allEyebrow: 'Explorar por área',
-all: 'Todos', done: 'Completado', now: 'En curso', more: 'Ver detalle', less: 'Ocultar',
+all: 'Todos', done: 'Completado', now: 'En curso', prop: 'Propuesta', inf: 'Informe', more: 'Ver detalle', less: 'Ocultar',
 contactEyebrow: 'Hablemos', contactTitle: 'Contacto',
 eduT: 'Formación', eduD: 'Ingeniería en Cibernética Electrónica, Universidad Tecnológica La Salle (ULSA), León, Nicaragua. 2021 a 2026.',
-reachT: 'Dónde encontrarme', reachD: 'Escríbeme al correo o búscame en LinkedIn como Eduardo Bermúdez. Estoy abierto a oportunidades en datos, inteligencia artificial, automatización y desarrollo de software.',
+reachT: 'Dónde encontrarme', reachD: 'Escríbeme por correo o por LinkedIn. Estoy abierto a oportunidades en datos, inteligencia artificial, automatización y desarrollo de software.',
 months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 },
 en: {
@@ -723,28 +757,26 @@ awardT: '3rd place, Social Impact category',
 awardD: 'Latin American Innovation Rally 2025, ULSA Nicaragua site, with team Sentinels. Held in 9 countries on October 10 and 11, 2025.',
 doT: 'What I do',
 does: [
-['I build software', 'Tools, APIs and applications that solve a concrete problem, from the idea to people using them every day.', ['Python', 'Rust', 'JavaScript', 'C', 'Flask', 'Apps Script', 'SQL']],
+['I build software', 'Tools, APIs and applications that solve a concrete problem, from the idea to a working version.', ['Python', 'Rust', 'JavaScript', 'C', 'Flask', 'Apps Script', 'SQL']],
 ['I automate processes', 'From PLC production lines to forms and approval flows that remove manual work.', ['TIA Portal', 'S7-1200', 'Factory I/O', 'Google Sheets', 'ODK']],
 ['I connect the physical world to data', 'Sensors, microcontrollers and computer vision that turn what happens into useful data.', ['ESP32', 'Arduino', 'MQTT', 'Node-RED', 'Grafana', 'OpenCV', 'YOLOv8', 'scikit-learn']],
 ['I design networks and systems', 'Networks, servers and security so everything else works and stays protected.', ['Cisco IOS', 'OSPF / BGP', 'Linux', 'DNS', 'RAID', '802.1X', 'Nmap']]
 ],
-nowItems: [['Now', 'Continuous Improvement intern, Ingenio San Antonio', 'Emerging Technologies & AI team.'],
-['Recognition', '3rd place, Social Impact category', 'Latin American Innovation Rally 2025, ULSA Nicaragua site, team Sentinels.']],
+nowItems: [['Recognition', '3rd place, Social Impact category', 'Latin American Innovation Rally 2025, ULSA Nicaragua site, team Sentinels.']],
 projLead: 'A sample of my university work. It is not everything I have done: I also build projects on my own.',
 expT: 'Experience',
-exp: [['2026 – now', 'Continuous Improvement intern, Ingenio San Antonio', 'Emerging Technologies & AI team.']],
+exp: [],
 eventsT: 'Fairs and events',
 events: [['Aug 2026', 'ROBOTECH, EXPOINNOVA ULSA 2026', 'Took part with the warehouse navigation robot.'],
 ['Apr 2026', 'ExpoDigital II fair', 'Took part with the IoT air quality and ventilation system.'],
 ['Oct 2025', 'Latin American Innovation Rally', '3rd place in Social Impact, ULSA Nicaragua site.'],
-['Aug 2025', 'Field visit to Ingenio San Antonio', 'Irrigation telemetry, IoT weather stations, NIR sensors and geomatics in agribusiness.'],
 ['Aug 2025', 'Site visit to the Margarita II plant', 'Instrumentation and control at a thermal power plant in Corinto, Chinandega.'],
 ['Feb 2023', 'Information Security Seminar', 'ULSA, for the Electronic Cybernetics Engineering program.']],
 projEyebrow: 'What I have built', projTitle: 'Projects', allEyebrow: 'Browse by area',
-all: 'All', done: 'Completed', now: 'In progress', more: 'Show details', less: 'Hide',
+all: 'All', done: 'Completed', now: 'In progress', prop: 'Proposal', inf: 'Report', more: 'Show details', less: 'Hide',
 contactEyebrow: 'Let’s talk', contactTitle: 'Contact',
 eduT: 'Education', eduD: 'Electronic Cybernetics Engineering, Universidad Tecnológica La Salle (ULSA), León, Nicaragua. 2021 to 2026.',
-reachT: 'Where to find me', reachD: 'Email me or find me on LinkedIn as Eduardo Bermúdez. I am open to opportunities in data, artificial intelligence, automation and software development.',
+reachT: 'Where to find me', reachD: 'Reach me by email or on LinkedIn. I am open to opportunities in data, artificial intelligence, automation and software development.',
 months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 }
 };
@@ -779,7 +811,8 @@ art.appendChild(top);
 var body = el('div', 'card-body');
 var head = el('div', 'card-head');
 head.appendChild(el('h3', null, c.t));
-top.appendChild(el('span', (p.m === 't3now' || p.now) ? 'pill now' : 'pill', (p.m === 't3now' || p.now) ? t.now : t.done));
+var now = p.m === 't3now' || p.now, kd = KIND[key];
+top.appendChild(el('span', now ? 'pill now' : kd ? 'pill doc' : 'pill', now ? t.now : kd ? t[kd] : t.done));
 body.appendChild(head);
 var sh = SHORT[key];
 body.appendChild(el('p', 'short', sh ? sh[lang === 'es' ? 0 : 1] : c.p));
@@ -787,7 +820,7 @@ var det = el('p', 'detail', c.p + (p.m ? ' ' + MODE[p.m][lang] + '.' : ''));
 det.hidden = !open[key];
 body.appendChild(det);
 var tags = el('ul', 'tags');
-p.tags.forEach(function (x) { tags.appendChild(el('li', null, x)); });
+p.tags.forEach(function (x) { tags.appendChild(el('li', null, tagText(x))); });
 body.appendChild(tags);
 var foot = el('div', 'card-foot');
 foot.appendChild(el('span', null, dateText(p.d) + ' · ' + c.c));
